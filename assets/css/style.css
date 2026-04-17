@@ -1,0 +1,112 @@
+#wrapper {
+    overflow-x: hidden;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    padding-top: 56px; /* match fixed navbar height so heading is not covered */
+    margin-left: -250px;
+    -webkit-transition: margin .25s ease-out;
+    -moz-transition: margin .25s ease-out;
+    -o-transition: margin .25s ease-out;
+    transition: margin .25s ease-out;
+}
+
+/* KPI cards and trends */
+.kpi-trend {
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+}
+.kpi-trend .trend-up { color: #198754; }
+.kpi-trend .trend-down { color: #dc3545; }
+.kpi-trend .trend-flat { color: #6c757d; }
+
+/* Tables: compact density, sticky header, row-hover actions */
+.table-compact > :not(caption) > * > * {
+    padding: .35rem .5rem;
+}
+.table-sticky {
+    max-height: 420px;
+    overflow: auto;
+}
+.table-sticky thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fff;
+}
+/* Show inline row actions on hover */
+table .row-actions { opacity: 0; transition: opacity .15s ease-in-out; white-space: nowrap; }
+table tbody tr:hover .row-actions { opacity: 1; }
+
+/* Status badges */
+.badge-approved { background-color: #198754 !important; }
+.badge-pending { background-color: #ffc107 !important; color: #212529 !important; }
+.badge-rejected { background-color: #dc3545 !important; }
+.badge-paid { background-color: #198754 !important; }
+.badge-unpaid { background-color: #0d6efd !important; }
+.badge-overdue { background-color: #dc3545 !important; }
+
+/* Print styles for receipts */
+@media print {
+    .no-print { display: none !important; }
+    .print-container { padding: 10mm; }
+    @page { margin: 12mm; }
+    table { page-break-inside: auto; }
+    tr, td, th { page-break-inside: avoid; page-break-after: auto; }
+    thead { display: table-header-group; }
+    tfoot { display: table-footer-group; }
+}
+
+/* Character counters */
+.char-count {
+    font-size: 0.775rem;
+    color: #6c757d;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0;
+}
+
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+    }
+
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -250px;
+    }
+}
+
+/* Keep top navigation visible while scrolling */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+}
+
+.kings-brand {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #111827;
+}
+
+/* Offset main content so it isn't hidden behind fixed navbar */
+#page-content-wrapper {
+    padding-top: 56px; /* adjust if your navbar height changes */
+}
