@@ -14,3 +14,6 @@
 /logs/*
 !/logs/.gitkeep
 !/logs/.htaccess
+
+# Composer dependencies
+/vendor/
